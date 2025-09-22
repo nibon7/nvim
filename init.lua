@@ -997,7 +997,8 @@ do
 
   -- Ensure basic parsers are installed
   local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
-  require('nvim-treesitter').install(parsers)
+  local install_parsers = vim.list_extend(parsers, { 'cmake', 'git_config', 'json', 'meson', 'kconfig', 'rust', 'toml', 'yaml' })
+  require('nvim-treesitter').install(install_parsers)
 
   ---@param buf integer
   ---@param language string
