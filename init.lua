@@ -250,6 +250,8 @@ do
 
   vim.keymap.set('n', '<leader>ts', '<cmd> lua vim.o.spell = not vim.o.spell<CR>', { desc = '[T]oggle [S]pell checking' })
 
+  vim.keymap.set('n', '<leader>pu', function() vim.pack.update() end, { desc = '[P]ackage [U]pdate' })
+
   -- [[ Basic Autocommands ]]
   --  See `:help lua-guide-autocommands`
 
