@@ -182,6 +182,9 @@ do
 
   -- Install LSPs with Mason
   vim.g.enable_mason = false
+
+  -- GUI font
+  vim.o.guifont = 'Maple Mono NF CN:h14'
 end
 
 -- ============================================================
