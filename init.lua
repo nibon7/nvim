@@ -764,6 +764,7 @@ do
   local servers = {
     bashls = {},
     clangd = {},
+    cmake = {},
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
