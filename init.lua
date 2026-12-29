@@ -434,6 +434,7 @@ do
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+      { '<leader>w', group = 'Trim [W]hitespace', mode = { 'n' } },
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
   }
@@ -506,6 +507,10 @@ do
   -- cursor location to LINE:COLUMN
   ---@diagnostic disable-next-line: duplicate-set-field
   statusline.section_location = function() return '%2l:%-2v' end
+
+  require('mini.trailspace').setup()
+  vim.keymap.set('n', '<leader>ws', function() MiniTrailspace.trim() end, { desc = 'Trim trailing whitespace' })
+  vim.keymap.set('n', '<leader>we', function() MiniTrailspace.trim_last_lines() end, { desc = 'Trim last blank lines' })
 
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
